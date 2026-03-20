@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TaxShield Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>TaxShield Merchant Dashboard</h1>
+
+<!-- Add Income -->
+
+<h2>Add Income</h2>
+
+<input type="number" id="incomeAmount" placeholder="Amount">
+<input type="text" id="incomeSource" placeholder="Source (UPI/Cash)">
+<button onclick="addIncome()">Add Income</button>
+
+<hr>
+<h3>GST Calculation</h3>
+
+<input type="number" id="outputGST" placeholder="Output GST (Sales GST)">
+
+<input type="number" id="inputGST" placeholder="Input GST (Purchase GST)">
+
+<button onclick="getGST()">Calculate GST Payable</button>
+
+<div id="gstResult"></div>
+<!-- Add Expense -->
+
+<h2>Add Expense</h2>
+
+<input type="text" id="expenseItem" placeholder="Item">
+<input type="number" id="expenseAmount" placeholder="Amount">
+<button onclick="addExpense()">Add Expense</button>
+
+<hr>
+<!-- Upload Bank Statement -->
+<h2>Upload Bank Statement</h2>
+
+<input type="file" id="bankFile" accept=".pdf">
+
+<button onclick="uploadStatement()">Upload Statement</button>
+
+<div id="bankResult"></div>
+<hr>
+
+<!-- OCR Upload -->
+
+<h2>Scan Bill</h2>
+
+<input type="file" id="billFile">
+<button onclick="scanBill()">Scan Bill</button>
+<h3>OCR Result</h3>
+<div id="ocrResult"></div>
+
+<hr>
+
+<!-- Voice Upload -->
+
+<h2>Voice Expense</h2>
+
+<input type="file" id="voiceFile">
+<button onclick="uploadVoice()">Upload Voice</button>
+
+<hr>
+
+<!-- Profit Summary -->
+
+<h2>Profit Summary</h2>
+
+<button onclick="getProfit()">Check Profit</button>
+
+<div id="profitResult"></div>
+
+<hr>
+
+<!-- Generate Report -->
+
+<h2>Generate Financial Report</h2>
+
+<button onclick="generateReport()">Generate PDF</button>
+<hr>
+<h2>Download Report</h2>
+
+<button onclick="downloadReport()">Download PDF</button>
+<div id="reportResult"></div>
+<hr>
+<h2>Dashboard</h2>
+
+<button onclick="loadDashboard()">Load Dashboard</button>
+
+<div id="dashboard"></div>
+<hr>
+<h2>Financial Chart</h2>
+
+<canvas id="financeChart"></canvas>
+
+<button onclick="loadChart()">Show Chart</button>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>
