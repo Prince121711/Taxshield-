@@ -1,0 +1,250 @@
+TaxShield Project Workflow
+==========================
+
+Project Overview
+----------------
+TaxShield is a FastAPI-based financial management and tax assistance system for small business owners. The project helps users register, sign in, track income and expenses, calculate GST and tax estimates, scan bills using OCR, import bank statements, generate reports, and view financial insights.
+
+
+1. Application Startup Workflow
+-------------------------------
+1. The developer starts the backend server using Uvicorn.
+2. The FastAPI application loads from main.py.
+3. Environment variables are loaded from api.env and .env.
+4. Database connection settings are loaded from database.py.
+5. Application services such as OCR, API cache, report generation, email service, and analytics modules are initialized.
+6. Once startup is complete, the API becomes available at the configured local address, for example:
+
+   http://127.0.0.1:8001
+
+7. The API documentation can be accessed at:
+
+   http://127.0.0.1:8001/docs
+
+
+2. User Authentication Workflow
+-------------------------------
+1. The user opens login.html.
+2. If the user already has an account, they enter their username and password.
+3. The frontend sends the login request to:
+
+   POST /auth/login
+
+4. The backend checks whether the username exists in the users table.
+5. The backend verifies the password using the stored hashed password.
+6. If the credentials are valid, the backend creates a JWT access token.
+7. The frontend stores the token and user details in sessionStorage.
+8. The user is redirected to index.html.
+9. If the credentials are invalid, the frontend displays an error message.
+
+
+3. User Registration Workflow
+-----------------------------
+1. A new user selects Create Account on login.html.
+2. The user enters account details such as username, password, full name, phone number, income type, business type, and optional business details.
+3. The frontend validates required fields and checks password confirmation.
+4. The frontend sends the registration request to:
+
+   POST /auth/register
+
+5. The backend checks whether the username or phone number already exists.
+6. The backend hashes the password before saving it.
+7. A new user record is created in the database.
+8. The backend returns a JWT token and user profile details.
+9. The frontend saves the session and redirects the user to the dashboard.
+
+
+4. Dashboard Workflow
+---------------------
+1. After login, index.html loads script.js.
+2. script.js checks whether a valid token exists in sessionStorage.
+3. If no token exists, the user is redirected back to login.html.
+4. If a token exists, the dashboard loads the logged-in user's information.
+5. The frontend requests dashboard data from:
+
+   GET /dashboard?user_id={user_id}
+
+6. The backend calculates total income, total expenses, profit, GST details, tax estimate, and financial summary.
+7. The frontend displays the dashboard cards, charts, tables, and insights.
+
+
+5. Income Management Workflow
+-----------------------------
+1. The user enters income details such as amount, source, date, GST, and category.
+2. The frontend sends the income data to:
+
+   POST /income
+
+3. The backend validates the data and saves it in the income table.
+4. The frontend refreshes the income list using:
+
+   GET /income?user_id={user_id}
+
+5. The dashboard totals are updated based on the new income data.
+
+
+6. Expense Management Workflow
+------------------------------
+1. The user enters expense details such as item name, amount, date, GST, and category.
+2. The frontend sends the expense data to:
+
+   POST /expense
+
+3. The backend validates and stores the expense in the expense table.
+4. The frontend refreshes the expense list using:
+
+   GET /expense?user_id={user_id}
+
+5. The dashboard recalculates expense total, profit, GST input, and financial analysis.
+
+
+7. Bill Scanning OCR Workflow
+-----------------------------
+1. The user uploads a bill or receipt image from the frontend.
+2. The frontend sends the image file to:
+
+   POST /scan-bill?user_id={user_id}
+
+3. The backend processes the uploaded file using the OCR engine.
+4. The OCR service extracts useful information such as item names, amounts, GST, and date when available.
+5. Extracted expenses can be saved into the system.
+6. The frontend displays the scan result and confidence/accuracy details.
+
+
+8. Voice Expense Workflow
+-------------------------
+1. The user records or uploads an audio file describing an expense.
+2. The frontend sends the audio file to:
+
+   POST /voice-expense?user_id={user_id}
+
+3. The backend transcribes the audio.
+4. The system extracts expense details from the transcription.
+5. The extracted expense can be added to the expense records.
+6. The dashboard updates after the expense is saved.
+
+
+9. Bank Statement Import Workflow
+---------------------------------
+1. The user uploads a bank statement PDF.
+2. The frontend sends the file to:
+
+   POST /upload-bank-statement?user_id={user_id}
+
+3. The backend reads the PDF using the bank parser service.
+4. Transactions are extracted from the statement.
+5. The system identifies possible income and expense entries.
+6. The extracted transactions are shown to the user and can be added to records.
+
+
+10. GST Summary Workflow
+------------------------
+1. The frontend requests GST information using:
+
+   GET /gst-summary?user_id={user_id}
+
+2. The backend calculates:
+   - Output GST from income
+   - Input GST from expenses
+   - Net GST payable
+
+3. The frontend displays the GST summary on the dashboard.
+
+
+11. Tax Estimate Workflow
+-------------------------
+1. The frontend requests the tax estimate using:
+
+   GET /tax-estimate?user_id={user_id}
+
+2. The backend calculates income, expenses, profit, and estimated tax.
+3. The result is returned to the frontend.
+4. The user can view estimated tax liability from the dashboard.
+
+
+12. Financial Analysis and AI Insights Workflow
+-----------------------------------------------
+1. The frontend requests financial insights using:
+
+   GET /ai-insights?user_id={user_id}
+
+2. The backend collects income and expense records.
+3. The analysis service calculates business health indicators and risk scores.
+4. The insights service identifies spending patterns and category breakdowns.
+5. The frontend displays alerts, suggestions, and summary insights to the user.
+
+
+13. Report Generation Workflow
+------------------------------
+1. The user clicks the report generation option.
+2. The frontend sends a request to:
+
+   GET /generate-report?user_id={user_id}
+
+3. The backend gathers financial data for the user.
+4. The report generator creates a PDF report.
+5. The generated report is stored in the reports folder.
+6. The user can download the report using:
+
+   GET /download-report?user_id={user_id}
+
+
+14. ITR Form Generation Workflow
+--------------------------------
+1. The user selects an ITR form option such as ITR-3 or ITR-4.
+2. The frontend sends a request to:
+
+   GET /generate-itr3?user_id={user_id}
+   or
+   GET /generate-itr4?user_id={user_id}
+
+3. The backend collects the user's financial and business details.
+4. The relevant ITR generator creates a draft PDF form.
+5. The user downloads the generated draft using the download endpoint.
+
+
+15. Email Report Workflow
+-------------------------
+1. The user enters recipient email details.
+2. The frontend sends the request to the backend email endpoint.
+3. The backend checks email configuration from environment variables.
+4. The generated report is attached to an email.
+5. The email service sends the report to the recipient.
+6. The frontend displays success or error status.
+
+
+16. Logout Workflow
+-------------------
+1. The user clicks logout.
+2. The frontend clears sessionStorage.
+3. The JWT token and user details are removed from the browser session.
+4. The user is redirected to login.html.
+
+
+Overall System Flow
+-------------------
+User
+  -> login.html / index.html frontend
+  -> JavaScript fetch requests
+  -> FastAPI backend in main.py
+  -> Service modules such as OCR, reports, insights, email, and bank parser
+  -> Database models through SQLAlchemy
+  -> Response returned to frontend
+  -> Dashboard updates for the user
+
+
+Important Run Command
+---------------------
+Use this command to run the project locally:
+
+cd "C:\Users\princ\OneDrive\Desktop\Final year project"
+.\venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8001
+
+
+Important Notes
+---------------
+1. The frontend API URL must match the backend port.
+2. If the backend runs on port 8001, login.html and script.js should also use port 8001.
+3. If sign-in says "Invalid username or password", the backend is reachable but the credentials are incorrect.
+4. If sign-in says it cannot connect to the server, the backend is not running or the frontend is pointing to the wrong port.
+5. API keys and passwords in .env or api.env should not be shared publicly.
